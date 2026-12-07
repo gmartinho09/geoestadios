@@ -116,44 +116,44 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 {
 const API_KEY = "AIzaSyBkndXalOzzbYNciZWS0QhMEjBC5cvyz4U";  // <- cola aqui a chave, ou usa o campo no ecrã inicial
 
-// Lista de estádios: nome, cidade, país, latitude, longitude, lugares, inauguração, clube
+// Lista de estádios: nome, cidade, país, latitude, longitude, lugares, inauguração, clube, raio exterior aproximado (m)
 const S=[
-["Estádio da Luz","Lisboa","Portugal",38.7527,-9.1847,"64.642",2003,"SL Benfica"],
-["Estádio do Dragão","Porto","Portugal",41.1617,-8.5837,"50.033",2003,"FC Porto"],
-["Estádio José Alvalade","Lisboa","Portugal",38.7612,-9.1608,"50.095",2003,"Sporting CP"],
-["Estádio Municipal de Braga","Braga","Portugal",41.5625,-8.4297,"30.286",2003,"SC Braga"],
-["Spotify Camp Nou","Barcelona","Espanha",41.3809,2.1228,"99.354",1957,"FC Barcelona"],
-["Santiago Bernabéu","Madrid","Espanha",40.4531,-3.6883,"83.186",1947,"Real Madrid"],
-["Riyadh Air Metropolitano","Madrid","Espanha",40.4362,-3.5995,"70.460",2017,"Atlético de Madrid"],
-["Mestalla","Valência","Espanha",39.4746,-0.3583,"49.430",1923,"Valencia CF"],
-["Old Trafford","Manchester","Inglaterra",53.4631,-2.2913,"74.197",1910,"Manchester United"],
-["Anfield","Liverpool","Inglaterra",53.4308,-2.9608,"61.276",1884,"Liverpool FC"],
-["Estádio de Wembley","Londres","Inglaterra",51.556,-0.2796,"90.000",2007,"Seleção de Inglaterra"],
-["Tottenham Hotspur Stadium","Londres","Inglaterra",51.6043,-0.0664,"62.850",2019,"Tottenham Hotspur"],
-["Celtic Park","Glasgow","Escócia",55.8497,-4.2055,"60.411",1892,"Celtic FC"],
-["Signal Iduna Park","Dortmund","Alemanha",51.4926,7.4519,"81.365",1974,"Borussia Dortmund"],
-["Allianz Arena","Munique","Alemanha",48.2188,11.6247,"75.024",2005,"Bayern de Munique"],
-["San Siro","Milão","Itália",45.4781,9.124,"75.817",1926,"AC Milan e Inter"],
-["Stadio Olimpico","Roma","Itália",41.9341,12.4547,"70.634",1937,"AS Roma e Lazio"],
-["Parc des Princes","Paris","França",48.8414,2.253,"47.929",1972,"Paris Saint-Germain"],
-["Orange Vélodrome","Marselha","França",43.2698,5.3959,"67.394",1937,"Olympique de Marseille"],
-["Johan Cruijff ArenA","Amesterdão","Países Baixos",52.3144,4.9415,"55.865",1996,"Ajax"],
-["RAMS Park","Istambul","Turquia",41.1033,28.9908,"52.223",2011,"Galatasaray"],
-["Estádio Luzhniki","Moscovo","Rússia",55.7158,37.5537,"81.000",1956,"Seleção da Rússia"],
-["Maracanã","Rio de Janeiro","Brasil",-22.9122,-43.2302,"78.838",1950,"Flamengo e Fluminense"],
-["MorumBIS","São Paulo","Brasil",-23.6,-46.7203,"66.795",1960,"São Paulo FC"],
-["La Bombonera","Buenos Aires","Argentina",-34.6356,-58.3649,"57.200",1940,"Boca Juniors"],
-["Estadio Monumental","Buenos Aires","Argentina",-34.5453,-58.4498,"84.567",1938,"River Plate"],
-["Estadio Centenario","Montevideu","Uruguai",-34.8945,-56.1528,"60.235",1930,"Seleção do Uruguai"],
-["Estadio Azteca","Cidade do México","México",19.3029,-99.1505,"83.264",1966,"Club América"],
-["MetLife Stadium","East Rutherford (Nova Iorque)","EUA",40.8135,-74.0745,"82.500",2010,"New York Giants e Jets"],
-["Lusail Stadium","Lusail","Catar",25.4207,51.4903,"88.966",2021,"Seleção do Catar"],
-["King Fahd International Stadium","Riade","Arábia Saudita",24.7891,46.8394,"68.752",1987,"Seleção da Arábia Saudita"],
-["Estádio Internacional do Cairo","Cairo","Egito",30.0691,31.3121,"75.000",1960,"Al Ahly e Zamalek"],
-["FNB Stadium (Soccer City)","Joanesburgo","África do Sul",-26.2348,27.9823,"94.736",1989,"Kaizer Chiefs"],
-["Estádio Internacional de Yokohama","Yokohama","Japão",35.51,139.6062,"72.327",1998,"Yokohama F. Marinos"],
-["Seoul World Cup Stadium","Seul","Coreia do Sul",37.5683,126.8972,"66.704",2001,"FC Seoul"]
-].map(([n,ci,co,la,lo,cap,y,cl])=>({n,ci,co,la,lo,cap,y,cl}));
+["Estádio da Luz","Lisboa","Portugal",38.7527,-9.1847,"64.642",2003,"SL Benfica",140],
+["Estádio do Dragão","Porto","Portugal",41.1617,-8.5837,"50.033",2003,"FC Porto",125],
+["Estádio José Alvalade","Lisboa","Portugal",38.7612,-9.1608,"50.095",2003,"Sporting CP",125],
+["Estádio Municipal de Braga","Braga","Portugal",41.5625,-8.4297,"30.286",2003,"SC Braga",110],
+["Spotify Camp Nou","Barcelona","Espanha",41.3809,2.1228,"99.354",1957,"FC Barcelona",140],
+["Santiago Bernabéu","Madrid","Espanha",40.4531,-3.6883,"83.186",1947,"Real Madrid",125],
+["Riyadh Air Metropolitano","Madrid","Espanha",40.4362,-3.5995,"70.460",2017,"Atlético de Madrid",140],
+["Mestalla","Valência","Espanha",39.4746,-0.3583,"49.430",1923,"Valencia CF",100],
+["Old Trafford","Manchester","Inglaterra",53.4631,-2.2913,"74.197",1910,"Manchester United",130],
+["Anfield","Liverpool","Inglaterra",53.4308,-2.9608,"61.276",1884,"Liverpool FC",110],
+["Estádio de Wembley","Londres","Inglaterra",51.556,-0.2796,"90.000",2007,"Seleção de Inglaterra",150],
+["Tottenham Hotspur Stadium","Londres","Inglaterra",51.6043,-0.0664,"62.850",2019,"Tottenham Hotspur",125],
+["Celtic Park","Glasgow","Escócia",55.8497,-4.2055,"60.411",1892,"Celtic FC",120],
+["Signal Iduna Park","Dortmund","Alemanha",51.4926,7.4519,"81.365",1974,"Borussia Dortmund",130],
+["Allianz Arena","Munique","Alemanha",48.2188,11.6247,"75.024",2005,"Bayern de Munique",130],
+["San Siro","Milão","Itália",45.4781,9.124,"75.817",1926,"AC Milan e Inter",135],
+["Stadio Olimpico","Roma","Itália",41.9341,12.4547,"70.634",1937,"AS Roma e Lazio",150],
+["Parc des Princes","Paris","França",48.8414,2.253,"47.929",1972,"Paris Saint-Germain",120],
+["Orange Vélodrome","Marselha","França",43.2698,5.3959,"67.394",1937,"Olympique de Marseille",135],
+["Johan Cruijff ArenA","Amesterdão","Países Baixos",52.3144,4.9415,"55.865",1996,"Ajax",125],
+["RAMS Park","Istambul","Turquia",41.1033,28.9908,"52.223",2011,"Galatasaray",115],
+["Estádio Luzhniki","Moscovo","Rússia",55.7158,37.5537,"81.000",1956,"Seleção da Rússia",150],
+["Maracanã","Rio de Janeiro","Brasil",-22.9122,-43.2302,"78.838",1950,"Flamengo e Fluminense",160],
+["MorumBIS","São Paulo","Brasil",-23.6,-46.7203,"66.795",1960,"São Paulo FC",140],
+["La Bombonera","Buenos Aires","Argentina",-34.6356,-58.3649,"57.200",1940,"Boca Juniors",100],
+["Estadio Monumental","Buenos Aires","Argentina",-34.5453,-58.4498,"84.567",1938,"River Plate",145],
+["Estadio Centenario","Montevideu","Uruguai",-34.8945,-56.1528,"60.235",1930,"Seleção do Uruguai",125],
+["Estadio Azteca","Cidade do México","México",19.3029,-99.1505,"83.264",1966,"Club América",150],
+["MetLife Stadium","East Rutherford (Nova Iorque)","EUA",40.8135,-74.0745,"82.500",2010,"New York Giants e Jets",150],
+["Lusail Stadium","Lusail","Catar",25.4207,51.4903,"88.966",2021,"Seleção do Catar",155],
+["King Fahd International Stadium","Riade","Arábia Saudita",24.7891,46.8394,"68.752",1987,"Seleção da Arábia Saudita",150],
+["Estádio Internacional do Cairo","Cairo","Egito",30.0691,31.3121,"75.000",1960,"Al Ahly e Zamalek",150],
+["FNB Stadium (Soccer City)","Joanesburgo","África do Sul",-26.2348,27.9823,"94.736",1989,"Kaizer Chiefs",160],
+["Estádio Internacional de Yokohama","Yokohama","Japão",35.51,139.6062,"72.327",1998,"Yokohama F. Marinos",155],
+["Seoul World Cup Stadium","Seul","Coreia do Sul",37.5683,126.8972,"66.704",2001,"FC Seoul",140]
+].map(([n,ci,co,la,lo,cap,y,cl,r])=>({n,ci,co,la,lo,cap,y,cl,r:r||130}));
 
 const RN=8,MAXD=1491.6;
 const $=id=>document.getElementById(id);
@@ -222,18 +222,24 @@ function round(){
   $("ltSc").hidden=true;$("go").textContent="Confirmar palpite";$("go").disabled=true;
 }
 function bearing(a,b){const r=Math.PI/180,y=Math.sin((b.lng-a.lng)*r)*Math.cos(b.lat*r),x=Math.cos(a.lat*r)*Math.sin(b.lat*r)-Math.sin(a.lat*r)*Math.cos(b.lat*r)*Math.cos((b.lng-a.lng)*r);return(Math.atan2(y,x)/r+360)%360}
-function panoAt(c,radius){return new Promise(res=>{const SV=google.maps.StreetViewSource,req={location:c,radius,preference:google.maps.StreetViewPreference.NEAREST};
-  if(SV&&SV.GOOGLE){req.sources=[SV.GOOGLE];}else if(SV){req.source=SV.OUTDOOR}
+function panoAt(c,radius,src){return new Promise(res=>{const SV=google.maps.StreetViewSource,req={location:c,radius,preference:google.maps.StreetViewPreference.NEAREST};
+  if(SV&&SV.GOOGLE){req.sources=[SV[src]||SV.OUTDOOR]}else if(SV){req.source=SV.OUTDOOR}
   try{svs.getPanorama(req,(d,st)=>res(st===google.maps.StreetViewStatus.OK&&d&&d.location?d:null))}catch(e){res(null)}})}
-// Procura panoramas na rua à volta do estádio (fora da bancada): anel de 8 pontos, depois um anel mais largo.
-async function findPano(c){
-  const MIN=.17,seen=new Set();
-  for(const [ring,rad] of [[.26,130],[.45,200],[.7,300]]){
-    const pts=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return{lat:c.lat+ring/111.32*Math.cos(a),lng:c.lng+ring/(111.32*Math.cos(c.lat*Math.PI/180))*Math.sin(a)}});
-    const found=(await Promise.all(pts.map(p=>panoAt(p,rad)))).filter(Boolean).filter(d=>{const id=d.location.pano;if(seen.has(id))return false;seen.add(id);return true})
-      .map(d=>({d,dist:hav(d.location.latLng.toJSON(),c)})).filter(x=>x.dist>=MIN);
-    const street=found.filter(x=>x.d.links&&x.d.links.length);const pool=(street.length?street:found).sort((a,b)=>a.dist-b.dist).slice(0,3);
-    if(pool.length)return pool[Math.floor(Math.random()*pool.length)].d.location;
+// Procura primeiro panoramas encostados à fachada (entradas, praças), depois cada vez mais longe.
+// Nunca aceita panoramas dentro do contorno do estádio (bancadas ou relvado).
+async function findPano(c,R){
+  const seen=new Set(),PASS=[
+    {ring:R+25,rad:55,lo:R-10,hi:R+80,src:"OUTDOOR"},
+    {ring:R+70,rad:80,lo:R-10,hi:R+170,src:"OUTDOOR"},
+    {ring:R+160,rad:150,lo:R+20,hi:R+420,src:"GOOGLE"},
+    {ring:R+380,rad:250,lo:R+20,hi:R+800,src:"GOOGLE"}];
+  for(const P of PASS){
+    const pts=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,k=P.ring/1000/111.32;return{lat:c.lat+k*Math.cos(a),lng:c.lng+k/Math.cos(c.lat*Math.PI/180)*Math.sin(a)}});
+    const found=(await Promise.all(pts.map(p=>panoAt(p,P.rad,P.src)))).filter(Boolean)
+      .filter(d=>{const id=d.location.pano;if(seen.has(id))return false;seen.add(id);return true})
+      .map(d=>({d,m:hav(d.location.latLng.toJSON(),c)*1000})).filter(x=>x.m>=P.lo&&x.m<=P.hi)
+      .sort((x,y)=>Math.abs(x.m-R-20)-Math.abs(y.m-R-20)).slice(0,3);
+    if(found.length)return{loc:found[Math.floor(Math.random()*found.length)].d.location,close:Math.min(...found.map(x=>x.m))<R+90};
   }
   return null;
 }
@@ -242,9 +248,9 @@ function showSat(s){const c={lat:s.la,lng:s.lo},d=.025;$("sv").hidden=true;$("sa
   sat.setCenter(c);sat.setZoom(16);$("svNote").textContent="Sem Street View aqui: vista de satélite";$("svNote").hidden=false}
 function showView(s){const c={lat:s.la,lng:s.lo},me=G.i;
   $("svNote").textContent="A procurar Street View…";$("svNote").hidden=false;$("sv").hidden=false;$("sat").hidden=true;pano.setVisible(false);
-  findPano(c).then(loc=>{if(!G||G.i!==me)return;
-    if(!loc)return showSat(s);
-    const p=loc.latLng.toJSON();pano.setPano(loc.pano);pano.setPov({heading:bearing(p,c),pitch:10});pano.setZoom(0);pano.setVisible(true);$("svNote").hidden=true;
+  findPano(c,s.r).then(f=>{if(!G||G.i!==me)return;
+    if(!f)return showSat(s);
+    const loc=f.loc,p=loc.latLng.toJSON();pano.setPano(loc.pano);pano.setPov({heading:bearing(p,c),pitch:f.close?18:8});pano.setZoom(0);pano.setVisible(true);$("svNote").hidden=true;
   }).catch(()=>{if(G&&G.i===me)showSat(s)});
 }
 function confirmG(){
